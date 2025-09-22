@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+:root {
+  --color-primary: hsl(61, 70%, 52%);
+  --color-error: hsl(4, 69%, 50%);
+
+  --color-white: hsl(0, 0%, 100%);
+  --color-slate-100: hsl(202, 86%, 94%);
+  --color-slate-300: hsl(203, 41%, 72%);
+  --color-slate-500: hsl(200, 26%, 54%);
+  --color-slate-700: hsl(200, 24%, 40%);
+  --color-slate-900: hsl(202, 55%, 16%);
+
+  --background-default: var(--color-slate-100);
+  --background-card: var(--color-white);
+  --background-dark: var(--color-slate-900);
+
+  --text-primary: var(--color-slate-900);
+  --text-secondary: var(--color-slate-700);
+  --text-muted: var(--color-slate-500);
+  --text-inverse: var(--color-white);
+  --text-error: var(--color-error);
+
+  --button-primary-bg: var(--color-primary);
+  --button-primary-text: var(--color-slate-900);
+  --button-hover-bg: hsl(61, 70%, 45%);
+  --button-disabled-bg: var(--color-slate-300);
+
+  --border-color: var(--color-slate-300);
+  --border-radius: 0.5rem;
+  --border-radius-lg: 1rem;
+
+  --font-family: "Plus Jakarta Sans", sans-serif;
+  --font-size-base: 16px;
+  --font-weight-medium: 500;
+  --font-weight-bold: 700;
+  --line-height-base: 1.5;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.15);
+
+  --transition-fast: 0.2s ease-in-out;
+  --transition-medium: 0.3s ease-in-out;
+
+  --padding-xxs: 0.25rem; /* 4px */
+  --padding-xs: 0.5rem;   /* 8px */
+  --padding-sm: 0.75rem;  /* 12px */
+  --padding-md: 1rem;     /* 16px */
+  --padding-lg: 1.5rem;   /* 24px */
+  --padding-xl: 2rem;     /* 32px */
+  --padding-2xl: 3rem;    /* 48px */
+
+  --screen-xxs: 360px;
+  --screen-xs: 480px;
+  --screen-sm: 640px;
+  --screen-md: 768px;
+  --screen-lg: 1024px;
+  --screen-xl: 1280px;
+  --screen-2xl: 1536px;
+}
