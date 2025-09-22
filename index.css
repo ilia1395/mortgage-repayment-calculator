@@ -10,15 +10,17 @@
   --color-slate-500: hsl(200, 26%, 54%);
   --color-slate-700: hsl(200, 24%, 40%);
   --color-slate-900: hsl(202, 55%, 16%);
+  --color-slate-1100: hsl(204, 48%, 11%);
 
   --background-default: var(--color-slate-100);
   --background-card: var(--color-white);
   --background-dark: var(--color-slate-900);
+  --background-darker: var(--color-slate-1100);
 
   --text-primary: var(--color-slate-900);
   --text-secondary: var(--color-slate-700);
   --text-muted: var(--color-slate-500);
-  --text-inverse: var(--color-white);
+  --text-neutral: var(--color-white);
   --text-error: var(--color-error);
 
   --button-primary-bg: var(--color-primary);
@@ -26,11 +28,12 @@
   --button-hover-bg: hsl(61, 70%, 45%);
   --button-disabled-bg: var(--color-slate-300);
 
-  --border-color: var(--color-slate-300);
+  --border-color: var(--color-slate-700);
   --border-radius: 0.5rem;
   --border-radius-lg: 1rem;
+  --border-radius-xl: 2rem;
 
-  --font-family: "Plus Jakarta Sans", sans-serif;
+  --font-jakarta: "Plus Jakarta Sans", sans-serif;
   --font-size-base: 16px;
   --font-weight-medium: 500;
   --font-weight-bold: 700;
@@ -40,9 +43,6 @@
   --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
   --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.15);
 
-  --transition-fast: 0.2s ease-in-out;
-  --transition-medium: 0.3s ease-in-out;
-
   --padding-xxs: 0.25rem; /* 4px */
   --padding-xs: 0.5rem;   /* 8px */
   --padding-sm: 0.75rem;  /* 12px */
@@ -50,12 +50,4 @@
   --padding-lg: 1.5rem;   /* 24px */
   --padding-xl: 2rem;     /* 32px */
   --padding-2xl: 3rem;    /* 48px */
-
-  --screen-xxs: 360px;
-  --screen-xs: 480px;
-  --screen-sm: 640px;
-  --screen-md: 768px;
-  --screen-lg: 1024px;
-  --screen-xl: 1280px;
-  --screen-2xl: 1536px;
 }
