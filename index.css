@@ -19,7 +19,7 @@
 
   --text-primary: var(--color-slate-900);
   --text-secondary: var(--color-slate-700);
-  --text-muted: var(--color-slate-500);
+  --text-muted: var(--color-slate-300);
   --text-neutral: var(--color-white);
   --text-error: var(--color-error);
 
