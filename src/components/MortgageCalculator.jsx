@@ -4,6 +4,7 @@ import InputFIeld from './InputField'
 import RadioButton from './RadioButton'
 import SubmitButton from './SubmitButton'
 import MortgageCalculatorDisplay from './MortgageCalculatorDisplay'
+import { calculateMortgage } from '../utils/calculateMortgage'
 
 export default function MortgageCalculator() {
   const [mortgageAmount, setMortgageAmount] = useState('')
@@ -11,6 +12,7 @@ export default function MortgageCalculator() {
   const [interestRate, setInterestRate] = useState('')
   const [mortgageType, setMortgageType] = useState('repayment')
   const [result, setResult] = useState(null)
+  const [validationError, setValidationError] = useState(false)
 
   const mortgageOptions = [
     { value: 'repayment', label: 'Repayment' },
@@ -27,6 +29,7 @@ export default function MortgageCalculator() {
     setInterestRate('')
     setMortgageType('repayment')
     setResult(null)
+    setValidationError(false)
   }
 
   const formatCurrency = (num) => {
@@ -35,35 +38,35 @@ export default function MortgageCalculator() {
   }
 
   const handleCalculate = () => {
-    const principal = parseFloat(mortgageAmount)
-    const annualRate = parseFloat(interestRate)
-    const years = parseInt(mortgageTermYears, 10)
+    const isAnyEmpty =
+      mortgageAmount.trim() === '' ||
+      mortgageTermYears.trim() === '' ||
+      interestRate.trim() === ''
 
-    if (!principal || !annualRate || !years) {
+    setValidationError(isAnyEmpty)
+
+    if (isAnyEmpty) {
       setResult(null)
       return
     }
 
-    const monthlyRate = annualRate / 100 / 12
-    const numberOfPayments = years * 12
+    const calculation = calculateMortgage({
+      principalInput: mortgageAmount,
+      annualRateInput: interestRate,
+      yearsInput: mortgageTermYears,
+      mortgageType,
+    })
 
-    let monthlyPayment = 0
-    if (mortgageType === 'interest-only') {
-      monthlyPayment = principal * monthlyRate
-    } else {
-      const factor = Math.pow(1 + monthlyRate, numberOfPayments)
-      monthlyPayment = (principal * monthlyRate * factor) / (factor - 1)
+    if (!calculation) {
+      setResult(null)
+      return
     }
 
-    const totalRepayment = mortgageType === 'interest-only'
-      ? monthlyPayment * numberOfPayments + principal // simple model assuming capital due at end
-      : monthlyPayment * numberOfPayments
-
     setResult({
-      monthly: monthlyPayment,
-      total: totalRepayment,
-      monthlyFormatted: formatCurrency(monthlyPayment),
-      totalFormatted: formatCurrency(totalRepayment),
+      monthly: calculation.monthlyPayment,
+      total: calculation.totalRepayment,
+      monthlyFormatted: formatCurrency(calculation.monthlyPayment),
+      totalFormatted: formatCurrency(calculation.totalRepayment),
     })
   }
 
@@ -76,7 +79,7 @@ export default function MortgageCalculator() {
       placeholder: 'e.g. 250000',
       inputMode: 'decimal',
       prefix: '£',
-      format: (raw) => formatCurrency(parseFloat(raw || '0')).replace(/^\u00A3/, ''),
+      error: validationError,
     },
     {
       id: 'mortgage-term',
@@ -86,6 +89,7 @@ export default function MortgageCalculator() {
       placeholder: 'e.g. 25',
       inputMode: 'numeric',
       suffix: 'years',
+      error: validationError,
     },
     {
       id: 'interest-rate',
@@ -95,6 +99,7 @@ export default function MortgageCalculator() {
       placeholder: 'e.g. 3.5',
       inputMode: 'decimal',
       suffix: '%',
+      error: validationError,
     },
   ]
 

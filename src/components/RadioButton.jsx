@@ -2,21 +2,18 @@ export default function RadioButton({ name, checked, onChange, label }) {
   return (
     <label className="cursor-pointer">
       <div
-        className="rounded-[var(--border-radius)] border overflow-hidden"
-        style={{ borderColor: checked ? 'var(--color-primary)' : 'var(--border-color)' }}
+        className={`rounded-(--border-radius) border overflow-hidden ${checked ? 'border-(--color-primary)' : 'border-(--border-color)'}`}
       >
         <div
-          className="p-[var(--padding-sm)] flex items-center gap-[var(--padding-md)]"
-          style={{ backgroundColor: checked ? 'color-mix(in srgb, var(--color-primary) 20%, white)' : 'transparent' }}
+          className={`p-(--padding-sm) flex items-center gap-(--padding-md) ${checked ? 'bg-[color-mix(in_srgb,var(--color-primary)_20%,white)]' : ''}`}
         >
           <input type="radio" name={name} checked={checked} onChange={onChange} className="sr-only" />
           <span
-            className="inline-flex items-center justify-center w-5 h-5 rounded-full border-2"
-            style={{ borderColor: checked ? 'var(--color-primary)' : 'var(--border-color)' }}
+            className={`inline-flex items-center justify-center w-5 h-5 rounded-full border-2 ${checked ? 'border-(--color-primary)' : 'border-(--border-color)'}`}
           >
-            <span className="block w-2.5 h-2.5 rounded-full" style={{ backgroundColor: checked ? 'var(--color-primary)' : 'transparent' }} />
+            <span className={`block w-2.5 h-2.5 rounded-full ${checked ? 'bg-(--color-primary)' : 'bg-transparent'}`} />
           </span>
-          <span className="text-(--text-primary) font-(family-name:--font-jakarta) font-[var(--font-weight-bold)]">{label}</span>
+          <span className="text-(--text-primary) font-(family-name:--font-jakarta) font-(--font-weight-bold)">{label}</span>
         </div>
       </div>
     </label>
