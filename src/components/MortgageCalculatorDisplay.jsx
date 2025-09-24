@@ -3,7 +3,7 @@ export default function MortgageCalculatorDisplay({ monthlyValue, totalValue }) 
 
   if (isEmpty) {
     return (
-      <div className="flex flex-col md:w-[50%] place-items-center bg-(--background-dark) md:rounded-(--border-radius-lg) p-(--padding-2xl) md:shadow-(--shadow-md) md:max-w-[720px] place-self-center text-center">
+      <div className="flex flex-col md:w-[50%] place-items-center md:justify-center bg-(--background-dark) md:rounded-(--border-radius-lg) md:rounded-tl-none md:rounded-bl-(--border-radius-2xl) p-(--padding-2xl) md:shadow-(--shadow-lg) text-center">
         <img src="/src/assets/images/illustration-empty.svg" className="w-40" alt="Empty state"/>
         <h2 className="mt-(--padding-md) text-(--text-neutral) font-(family-name:--font-jakarta) text-lg font-(--font-weight-bold)">Results shown here</h2>
         <p className="mt-(--padding-xs) text-(--text-neutral) font-(family-name:--font-jakarta)">Complete the form and click "calculate repayments" to see what your monthly repayments would be.</p>
@@ -12,7 +12,7 @@ export default function MortgageCalculatorDisplay({ monthlyValue, totalValue }) 
   }
 
   return (
-    <div className="flex flex-col md:w-[50%] bg-(--background-dark) md:rounded-(--border-radius-lg) p-(--padding-xl) md:shadow-(--shadow-md) md:max-w-[720px] place-self-center">
+    <div className="flex flex-col md:w-[50%] bg-(--background-dark) md:rounded-(--border-radius-lg) md:rounded-tl-none md:rounded-bl-(--border-radius-2xl) p-(--padding-xl) md:shadow-(--shadow-lg)">
       {/* Header */}
       <h3 className="text-(--text-neutral) font-(family-name:--font-jakarta) text-xl font-(--font-weight-bold)">Your results</h3>
       <p className="mt-(--padding-xs) text-(--text-muted) font-(family-name:--font-jakarta)">Your results are shown below based on the information you provided. To adjust the results, edit the form and click “calculate repayments” again.</p>

@@ -4,7 +4,7 @@ export default function SubmitButton({ onClick, children }) {
       type="button"
       onClick={onClick}
       className="
-        w-full sm:w-auto flex place-content-center
+        w-full md:w-auto flex place-content-center
         gap-(--padding-xs) px-(--padding-lg) py-(--padding-sm)  
         text-(--button-primary-text)
         font-(family-name:--font-jakarta) font-(--font-weight-bold) 

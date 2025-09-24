@@ -26,9 +26,9 @@ export default function InputField({
           {label}
         </label>
       ) : null}
-      <div className={`flex items-stretch rounded-(--border-radius) border overflow-hidden ${hasError ? 'border-(--color-error)' : 'border-(--border-color)'}`}>
+      <div className={`flex items-stretch w-full rounded-(--border-radius) border overflow-hidden ${hasError ? 'border-(--color-error)' : 'border-(--border-color)'}`}>
         {prefix ? (
-          <span className={`inline-flex items-center px-(--padding-md) ${hasError ? 'bg-(--color-error)' : 'bg-(--color-slate-100)'} ${hasError ? 'text-(--text-neutral)' : 'text-(--text-primary)'} text-lg font-(--font-weight-medium)`}>
+          <span className={`inline-flex items-center px-(--padding-md) flex-shrink-0 ${hasError ? 'bg-(--color-error)' : 'bg-(--color-slate-100)'} ${hasError ? 'text-(--text-neutral)' : 'text-(--text-primary)'} text-lg font-(--font-weight-medium)`}>
             {prefix}
           </span>
         ) : null}
@@ -42,10 +42,10 @@ export default function InputField({
           onBlur={onBlur}
           placeholder={placeholder}
           aria-invalid={hasError}
-          className={`flex-1 p-(--padding-sm) h-10 font-(family-name:--font-jakarta) font-(--font-weight-bold) focus:outline-none`}
+          className={`flex-1 min-w-0 p-(--padding-sm) h-10 font-(family-name:--font-jakarta) font-(--font-weight-bold) focus:outline-none`}
         />
         {suffix ? (
-          <span className={`inline-flex items-center px-(--padding-sm) ${hasError ? 'bg-(--color-error)' : 'bg-(--color-slate-100)'} ${hasError ? 'text-(--text-neutral)' : 'text-(--text-primary)'} text-lg font-(--font-weight-medium)`}>
+          <span className={`inline-flex items-center px-(--padding-sm) flex-shrink-0 ${hasError ? 'bg-(--color-error)' : 'bg-(--color-slate-100)'} ${hasError ? 'text-(--text-neutral)' : 'text-(--text-primary)'} text-lg font-(--font-weight-medium)`}>
             {suffix}
           </span>
         ) : null}

@@ -163,23 +163,26 @@ export default function MortgageCalculator() {
   }
 
   return (
-    <div className="flex flex-col place-self-center w-full md:flex-row">
+    <div className="md:min-h-screen md:flex md:items-center md:justify-center">
+      <div className="flex flex-col w-full md:flex-row md:max-w-[900px] md:items-stretch md:justify-center md:shadow-(--shadow-lg) md:rounded-(--border-radius-lg)">
       {/* Mortgage Calculator Form */}
-      <form className="flex flex-col gap-(--padding-md) p-(--padding-xl) bg-(--background-card) md:w-[50%] md:rounded-(--border-radius-lg) md:shadow-(--shadow-md)">
-        <div className="flex flex-col gap-(--padding-xs) items-baseline flex-wrap md:justify-between">
+      <form className="flex flex-col gap-(--padding-md) p-(--padding-xl) bg-(--background-card) md:w-[50%] md:rounded-(--border-radius-lg) md:rounded-tr-none md:rounded-br-none">
+        <div className="flex flex-col gap-(--padding-xs) items-baseline flex-wrap md:flex-row md:flex-nowrap md:justify-between">
           <h2 className="text-(--text-primary) font-(family-name:--font-jakarta) text-xl font-(--font-weight-bold)">Mortgage Calculator</h2>
           {/* Clear All */}
           <button type="button" onClick={handleClearAll} className="text-(--text-muted) underline">Clear All</button>
         </div>
 
-        {/* Input Fields */}
+        {/* Form grid: inputs + mortgage types */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-(--padding-lg)">
-          {inputConfigs.map((cfg) => (
-            <InputField key={cfg.id} {...cfg} />
+          {inputConfigs.map((cfg, idx) => (
+            <div key={cfg.id} className={idx === 0 ? 'md:col-span-2' : ''}>
+              <InputField {...cfg} />
+            </div>
           ))}
 
           {/* Mortgage types */}
-          <div className="flex flex-col gap-(--padding-xs)">
+          <div className="flex flex-col gap-(--padding-xs) md:col-span-2">
             <span className="text-(--text-secondary) font-(family-name:--font-jakarta)">Mortgage Type</span>
             <div className="grid grid-cols-1 gap-(--padding-xs)">
               {mortgageOptions.map((opt) => (
@@ -198,13 +201,14 @@ export default function MortgageCalculator() {
         {/* Submit, Calculate */}
         <div>
           <SubmitButton onClick={handleCalculate}>
-            <img src="/src/assets/images/icon-calculator.svg" alt="" />
+            <img src="/src/assets/images/icon-calculator.svg" alt="calculator-icon" />
             Calculate Repayments
           </SubmitButton>
         </div>
       </form>
 
       <MortgageCalculatorDisplay monthlyValue={result.monthly} totalValue={result.total} />
+      </div>
     </div>
   )
 }
