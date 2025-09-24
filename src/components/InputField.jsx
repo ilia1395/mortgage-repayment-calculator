@@ -3,12 +3,22 @@ export default function InputField({
   label,
   value,
   onChange,
+  onFocus,
+  onBlur,
   placeholder,
   inputMode = 'number',
   prefix,
   suffix,
   error,
 }) {
+  const handleChange = (e) => {
+    onChange(e)
+  }
+
+  const displayValue = value === '' ? '' : String(value)
+  const hasError = Boolean(error)
+  const errorMessage = typeof error === 'string' ? error : 'That field is required'
+
   return (
     <div className="flex flex-col gap-(--padding-xs)">
       {label ? (
@@ -16,9 +26,9 @@ export default function InputField({
           {label}
         </label>
       ) : null}
-      <div className={`flex items-stretch rounded-(--border-radius) border overflow-hidden ${error ? 'border-(--color-error)' : 'border-(--border-color)'}`}>
+      <div className={`flex items-stretch rounded-(--border-radius) border overflow-hidden ${hasError ? 'border-(--color-error)' : 'border-(--border-color)'}`}>
         {prefix ? (
-          <span className={`inline-flex items-center px-(--padding-md) ${error ? 'bg-(--color-error)' : 'bg-(--color-slate-100)'} ${error ? 'text-(--text-neutral)' : 'text-(--text-primary)'} text-lg font-(--font-weight-medium)`}>
+          <span className={`inline-flex items-center px-(--padding-md) ${hasError ? 'bg-(--color-error)' : 'bg-(--color-slate-100)'} ${hasError ? 'text-(--text-neutral)' : 'text-(--text-primary)'} text-lg font-(--font-weight-medium)`}>
             {prefix}
           </span>
         ) : null}
@@ -26,20 +36,22 @@ export default function InputField({
           id={id}
           type="text"
           inputMode={inputMode}
-          value={value}
-          onChange={onChange}
+          value={displayValue}
+          onChange={handleChange}
+          onFocus={onFocus}
+          onBlur={onBlur}
           placeholder={placeholder}
-          required
-          className={`flex-1 p-(--padding-sm) h-10 font-(family-name:--font-jakarta) ${error ? 'text-(--text-neutral)' : 'text-(--text-primary)'} font-(--font-weight-bold) focus:outline-none`}
+          aria-invalid={hasError}
+          className={`flex-1 p-(--padding-sm) h-10 font-(family-name:--font-jakarta) font-(--font-weight-bold) focus:outline-none`}
         />
         {suffix ? (
-          <span className={`inline-flex items-center px-(--padding-sm) ${error ? 'bg-(--color-error)' : 'bg-(--color-slate-100)'} ${error ? 'text-(--text-neutral)' : 'text-(--text-primary)'} text-lg font-(--font-weight-medium)`}>
+          <span className={`inline-flex items-center px-(--padding-sm) ${hasError ? 'bg-(--color-error)' : 'bg-(--color-slate-100)'} ${hasError ? 'text-(--text-neutral)' : 'text-(--text-primary)'} text-lg font-(--font-weight-medium)`}>
             {suffix}
           </span>
         ) : null}
       </div>
-      {error ? (
-        <p className="text-(--color-error) font-(family-name:--font-jakarta)">That field is required</p>
+      {hasError ? (
+        <p className="text-(--color-error) font-(family-name:--font-jakarta)">{errorMessage}</p>
       ) : null}
     </div>
   )

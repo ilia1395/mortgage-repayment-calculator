@@ -1,107 +1,166 @@
 
 import { useState } from 'react'
-import InputFIeld from './InputField'
+
+import InputField from './InputField'
 import RadioButton from './RadioButton'
 import SubmitButton from './SubmitButton'
 import MortgageCalculatorDisplay from './MortgageCalculatorDisplay'
+
 import { calculateMortgage } from '../utils/calculateMortgage'
+import { formatFinancial } from '../utils/formatting'
+import { sanitizeDecimal, sanitizeInteger } from '../utils/sanitizing'
+import { validateInputs } from '../utils/validation'
 
 export default function MortgageCalculator() {
   const [mortgageAmount, setMortgageAmount] = useState('')
+  const [isAmountFocused, setIsAmountFocused] = useState(false)
   const [mortgageTermYears, setMortgageTermYears] = useState('')
   const [interestRate, setInterestRate] = useState('')
   const [mortgageType, setMortgageType] = useState('repayment')
-  const [result, setResult] = useState(null)
-  const [validationError, setValidationError] = useState(false)
+  const [result, setResult] = useState({})
+  const [fieldErrors, setFieldErrors] = useState({})
+  
+  // Validation schema (generic)
+  const schema = {
+    mortgageAmount: {
+      id: 'mortgage-amount',
+      label: 'Mortgage Amount',
+      type: 'integer',
+      required: true,
+      min: 100000,
+      max: 5000000,
+      inclusiveMax: false,
+      prefix: '£',
+      currency: 'gbp',
+      messages: {
+        required: 'Enter a mortgage amount',
+        type: 'Amount must be a whole number',
+        min: 'Amount is too low',
+        max: 'Amount is too high',
+      },
+    },
+    mortgageTermYears: {
+      id: 'mortgage-term',
+      label: 'Mortgage Term',
+      type: 'integer',
+      required: true,
+      min: 1,
+      max: 30,
+      suffix: 'years',
+      messages: {
+        required: 'Enter mortgage term',
+        type: 'Term must be a whole number',
+        min: 'Term is too low',
+        max: 'Term is too high',
+      },
+    },
+    interestRate: {
+      id: 'interest-rate',
+      label: 'Interest Rate',
+      type: 'decimal',
+      required: true,
+      min: 1,
+      max: 20,
+      suffix: '%',
+      messages: {
+        required: 'Enter interest rate',
+        type: 'Rate must be a valid number',
+        min: 'Rate is too low',
+        max: 'Rate is too high',
+      },
+    },
+  }
+
+  const currency = (schema.mortgageAmount.currency || 'GBP').toUpperCase()
 
   const mortgageOptions = [
     { value: 'repayment', label: 'Repayment' },
     { value: 'interest-only', label: 'Interest Only' },
   ]
 
-  const sanitizeNumber = (value) => {
-    return value.replace(/[^0-9.]/g, '')
-  }
+  // Show raw while focused; format with thousands when blurred
+  const amountDisplayValue = isAmountFocused || mortgageAmount === ''
+    ? mortgageAmount
+    : formatFinancial(mortgageAmount, currency, 'number')
+
+  const inputConfigs = [
+    {
+      id: schema.mortgageAmount.id,
+      label: schema.mortgageAmount.label,
+      value: amountDisplayValue,
+      onChange: (e) => setMortgageAmount(sanitizeInteger(e.target.value)),
+      onFocus: () => setIsAmountFocused(true),
+      onBlur: () => setIsAmountFocused(false),
+      placeholder: `${formatFinancial(schema.mortgageAmount.min, currency,'number')} - ${formatFinancial(schema.mortgageAmount.max, currency,'number')}`,
+      inputMode: 'numeric',
+      prefix: schema.mortgageAmount.prefix,
+      error: fieldErrors.mortgageAmount,
+    },
+    {
+      id: schema.mortgageTermYears.id,
+      label: schema.mortgageTermYears.label,
+      value: mortgageTermYears,
+      onChange: (e) => setMortgageTermYears(sanitizeInteger(e.target.value)),
+      placeholder: `${schema.mortgageTermYears.min}-${schema.mortgageTermYears.max}`,
+      inputMode: 'numeric',
+      suffix: schema.mortgageTermYears.suffix,
+      error: fieldErrors.mortgageTermYears,
+    },
+    {
+      id: schema.interestRate.id,
+      label: schema.interestRate.label,
+      value: interestRate,
+      onChange: (e) => setInterestRate(sanitizeDecimal(e.target.value)),
+      placeholder: `${schema.interestRate.min}-${schema.interestRate.max}`,
+      inputMode: 'decimal',
+      suffix: schema.interestRate.suffix,
+      error: fieldErrors.interestRate,
+    },
+  ]
 
   const handleClearAll = () => {
     setMortgageAmount('')
     setMortgageTermYears('')
     setInterestRate('')
     setMortgageType('repayment')
-    setResult(null)
-    setValidationError(false)
-  }
-
-  const formatCurrency = (num) => {
-    if (Number.isNaN(num)) return ''
-    return new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP' }).format(num)
+    setResult({})
+    setFieldErrors({})
   }
 
   const handleCalculate = () => {
-    const isAnyEmpty =
-      mortgageAmount.trim() === '' ||
-      mortgageTermYears.trim() === '' ||
-      interestRate.trim() === ''
+    const { isValid, errors, parsed } = validateInputs({
+      values: {
+        mortgageAmount,
+        mortgageTermYears,
+        interestRate,
+      },
+      schema,
+    })
 
-    setValidationError(isAnyEmpty)
+    setFieldErrors(errors)
 
-    if (isAnyEmpty) {
-      setResult(null)
+    if (!isValid) {
+      setResult({})
       return
     }
 
     const calculation = calculateMortgage({
-      principalInput: mortgageAmount,
-      annualRateInput: interestRate,
-      yearsInput: mortgageTermYears,
+      mortGageAmount: parsed.mortgageAmount,
+      interestRateInput: parsed.interestRate,
+      yearsInput: parsed.mortgageTermYears,
       mortgageType,
     })
 
     if (!calculation) {
-      setResult(null)
+      setResult({})
       return
     }
 
     setResult({
-      monthly: calculation.monthlyPayment,
-      total: calculation.totalRepayment,
-      monthlyFormatted: formatCurrency(calculation.monthlyPayment),
-      totalFormatted: formatCurrency(calculation.totalRepayment),
+      monthly: formatFinancial(calculation.monthlyPayment, currency),
+      total: formatFinancial(calculation.totalRepayment, currency),
     })
   }
-
-  const inputConfigs = [
-    {
-      id: 'mortgage-amount',
-      label: 'Mortgage Amount',
-      value: mortgageAmount,
-      onChange: (e) => setMortgageAmount(sanitizeNumber(e.target.value)),
-      placeholder: 'e.g. 250000',
-      inputMode: 'decimal',
-      prefix: '£',
-      error: validationError,
-    },
-    {
-      id: 'mortgage-term',
-      label: 'Mortgage Term',
-      value: mortgageTermYears,
-      onChange: (e) => setMortgageTermYears(e.target.value.replace(/[^0-9]/g, '')),
-      placeholder: 'e.g. 25',
-      inputMode: 'numeric',
-      suffix: 'years',
-      error: validationError,
-    },
-    {
-      id: 'interest-rate',
-      label: 'Interest Rate',
-      value: interestRate,
-      onChange: (e) => setInterestRate(sanitizeNumber(e.target.value)),
-      placeholder: 'e.g. 3.5',
-      inputMode: 'decimal',
-      suffix: '%',
-      error: validationError,
-    },
-  ]
 
   return (
     <div className="flex flex-col place-self-center w-full md:flex-row">
@@ -116,7 +175,7 @@ export default function MortgageCalculator() {
         {/* Input Fields */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-(--padding-lg)">
           {inputConfigs.map((cfg) => (
-            <InputFIeld key={cfg.id} {...cfg} />
+            <InputField key={cfg.id} {...cfg} />
           ))}
 
           {/* Mortgage types */}
@@ -145,7 +204,7 @@ export default function MortgageCalculator() {
         </div>
       </form>
 
-      <MortgageCalculatorDisplay result={result} />
+      <MortgageCalculatorDisplay monthlyValue={result.monthly} totalValue={result.total} />
     </div>
   )
 }

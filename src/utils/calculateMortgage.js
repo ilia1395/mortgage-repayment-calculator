@@ -1,6 +1,7 @@
-export function calculateMortgage({ principalInput, annualRateInput, yearsInput, mortgageType }) {
-  const principal = parseFloat(principalInput)
-  const annualRate = parseFloat(annualRateInput)
+// monthlyPayment, totalRepayment
+export function calculateMortgage({ mortGageAmount, interestRateInput, yearsInput, mortgageType }) {
+  const principal = parseFloat(mortGageAmount)
+  const annualRate = parseFloat(interestRateInput)
   const years = parseInt(yearsInput, 10)
 
   if (!principal || !annualRate || !years) {

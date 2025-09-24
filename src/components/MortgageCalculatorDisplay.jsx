@@ -1,5 +1,5 @@
-export default function MortgageCalculatorDisplay({ result }) {
-  const isEmpty = !result
+export default function MortgageCalculatorDisplay({ monthlyValue, totalValue }) {
+  const isEmpty = !monthlyValue || !totalValue 
 
   if (isEmpty) {
     return (
@@ -22,12 +22,12 @@ export default function MortgageCalculatorDisplay({ result }) {
         <div className="h-[3px] w-full bg-(--color-primary)" />
         <div className="p-(--padding-xl) bg-(--background-darker)">
           <p className="text-(--text-muted) font-(family-name:--font-jakarta)">Your monthly repayments</p>
-          <p className="mt-(--padding-xs) text-(--color-primary) font-(family-name:--font-jakarta) text-3xl font-(--font-weight-bold)">{result.monthlyFormatted}</p>
+          <p className="mt-(--padding-xs) text-(--color-primary) font-(family-name:--font-jakarta) text-3xl font-(--font-weight-bold)">{monthlyValue}</p>
 
           <div className="mt-(--padding-lg) h-[1px] w-full bg-(--border-color)" />
 
           <p className="mt-(--padding-lg) text-(--text-muted) font-(family-name:--font-jakarta)">Total you'll repay over the term</p>
-          <p className="mt-(--padding-xs) text-(--text-neutral) font-(family-name:--font-jakarta) text-2xl font-(--font-weight-bold)">{result.totalFormatted}</p>
+          <p className="mt-(--padding-xs) text-(--text-neutral) font-(family-name:--font-jakarta) text-2xl font-(--font-weight-bold)">{totalValue}</p>
         </div>
       </div>
     </div>
