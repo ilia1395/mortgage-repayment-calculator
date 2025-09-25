@@ -1,3 +1,11 @@
+/**
+ * Primary action button used to trigger calculations.
+ *
+ * @param {Object} props
+ * @param {(event: import('react').MouseEvent<HTMLButtonElement>) => void} props.onClick - Click handler.
+ * @param {import('react').ReactNode} props.children - Button contents.
+ * @returns {JSX.Element}
+ */
 export default function SubmitButton({ onClick, children }) {
   return (
     <button

@@ -1,20 +1,26 @@
-// Generic, schema-driven input validation with per-field error messages
-// API:
-// validateInputs({ values, schema })
-//   values: { [fieldKey]: string }
-//   schema: {
-//     [fieldKey]: {
-//       label?: string,
-//       type: 'integer' | 'decimal',
-//       required?: boolean,
-//       min?: number,
-//       max?: number,
-//       inclusiveMin?: boolean, // default true
-//       inclusiveMax?: boolean, // default true
-//       messages?: { required?: string, type?: string, min?: string, max?: string }
-//     }
-//   }
-// Returns: { isValid, isAnyEmpty, errors: { [fieldKey]: string | undefined }, parsed: { [fieldKey]: number } }
+/**
+ * Generic, schema-driven input validation with per-field error messages.
+ *
+ * @param {Object} params
+ * @param {Record<string, string>} [params.values={}] Raw string values keyed by field.
+ * @param {Object<string, {
+ *   label?: string,
+ *   type?: ('integer'|'decimal'),
+ *   required?: boolean,
+ *   min?: number,
+ *   max?: number,
+ *   inclusiveMin?: boolean, // default true
+ *   inclusiveMax?: boolean, // default true
+ *   messages?: { required?: string, type?: string, min?: string, max?: string }
+ * }>} [params.schema={}] Validation schema keyed by field.
+ *
+ * @returns {{
+ *   isValid: boolean,
+ *   isAnyEmpty: boolean,
+ *   errors: Record<string, string|undefined>,
+ *   parsed: Record<string, number>
+ * }}
+ */
 export function validateInputs({ values = {}, schema = {} }) {
   const errors = {}
   const parsed = {}

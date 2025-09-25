@@ -1,3 +1,11 @@
+/**
+ * Display panel for monthly and total repayment results with an empty state.
+ *
+ * @param {Object} props
+ * @param {string} [props.monthlyValue] - Formatted monthly repayment (e.g., "£1,234").
+ * @param {string} [props.totalValue] - Formatted total repayment over the term.
+ * @returns {JSX.Element}
+ */
 export default function MortgageCalculatorDisplay({ monthlyValue, totalValue }) {
   const isEmpty = !monthlyValue || !totalValue 
 

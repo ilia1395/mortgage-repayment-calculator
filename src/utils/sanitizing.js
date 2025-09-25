@@ -1,3 +1,13 @@
+/**
+ * Sanitize a string to a decimal-friendly numeric input.
+ *
+ * - Removes all characters except digits and a single decimal point.
+ * - Preserves empty string if input cleans to empty.
+ * - If multiple decimal points exist, retains only the first and removes the rest.
+ *
+ * @param {string} value - Raw input string.
+ * @returns {string} Sanitized decimal string.
+ */
 export const sanitizeDecimal = (value) => {
   const cleaned = value.replace(/[^0-9.]/g, '')
   if (cleaned === '') return ''
@@ -9,6 +19,14 @@ export const sanitizeDecimal = (value) => {
   return `${head}.${tail}`
 }
 
+/**
+ * Sanitize a string to contain digits only.
+ *
+ * - Removes all non-digit characters.
+ *
+ * @param {string} value - Raw input string.
+ * @returns {string} Digits-only string.
+ */
 export const sanitizeInteger = (value) => {
   return value.replace(/\D/g, '')
 }

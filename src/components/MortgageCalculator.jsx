@@ -11,6 +11,17 @@ import { formatFinancial } from '../utils/formatting'
 import { sanitizeDecimal, sanitizeInteger } from '../utils/sanitizing'
 import { validateInputs } from '../utils/validation'
 
+/**
+ * Main mortgage calculator component.
+ *
+ * Renders the input form for mortgage amount, term, and interest rate,
+ * allows selecting a mortgage type, validates inputs, performs the
+ * repayment calculation, and displays formatted monthly and total values.
+ *
+ * Internal state is managed with React hooks; no props are required.
+ *
+ * @returns {JSX.Element}
+ */
 export default function MortgageCalculator() {
   const [mortgageAmount, setMortgageAmount] = useState('')
   const [isAmountFocused, setIsAmountFocused] = useState(false)
@@ -20,7 +31,7 @@ export default function MortgageCalculator() {
   const [result, setResult] = useState({})
   const [fieldErrors, setFieldErrors] = useState({})
   
-  // Validation schema (generic)
+  // Inputs Schema
   const schema = {
     mortgageAmount: {
       id: 'mortgage-amount',
@@ -29,7 +40,6 @@ export default function MortgageCalculator() {
       required: true,
       min: 100000,
       max: 5000000,
-      inclusiveMax: false,
       prefix: '£',
       currency: 'gbp',
       messages: {
@@ -145,7 +155,7 @@ export default function MortgageCalculator() {
     }
 
     const calculation = calculateMortgage({
-      mortGageAmount: parsed.mortgageAmount,
+      mortgageAmount: parsed.mortgageAmount,
       interestRateInput: parsed.interestRate,
       yearsInput: parsed.mortgageTermYears,
       mortgageType,

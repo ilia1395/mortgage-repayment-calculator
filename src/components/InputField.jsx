@@ -1,3 +1,20 @@
+/**
+ * Controlled text input with optional prefix/suffix and error display.
+ *
+ * @param {Object} props
+ * @param {string} props.id - Input id and label htmlFor target.
+ * @param {string} [props.label] - Label text shown above the input.
+ * @param {string|number} props.value - Controlled value; empty string renders empty.
+ * @param {(event: import('react').ChangeEvent<HTMLInputElement>) => void} props.onChange - Change handler.
+ * @param {(event: import('react').FocusEvent<HTMLInputElement>) => void} [props.onFocus] - Focus handler.
+ * @param {(event: import('react').FocusEvent<HTMLInputElement>) => void} [props.onBlur] - Blur handler.
+ * @param {string} [props.placeholder] - Placeholder text.
+ * @param {string} [props.inputMode='number'] - Input mode hint for virtual keyboards.
+ * @param {(string|import('react').ReactNode)} [props.prefix] - Leading adornment.
+ * @param {(string|import('react').ReactNode)} [props.suffix] - Trailing adornment.
+ * @param {string|boolean} [props.error] - Error message string, or truthy to show a generic message.
+ * @returns {JSX.Element}
+ */
 export default function InputField({
   id,
   label,
