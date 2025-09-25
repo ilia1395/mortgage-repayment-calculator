@@ -6,7 +6,7 @@
 ## Description
 This is a solution to the [Mortgage repayment calculator challenge on Frontend Mentor](https://www.frontendmentor.io/challenges/mortgage-repayment-calculator-Galx1LXK73).
 
-## Demo - [Open on vercel]()
+## Demo - [Open on vercel](https://mortgage-repayment-calculator-self.vercel.app)
 
 ## Preview
 <a href="./screenshots/responsive-layout.jpg" target="_blank">

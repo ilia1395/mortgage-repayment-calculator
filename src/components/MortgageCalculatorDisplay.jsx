@@ -6,13 +6,14 @@
  * @param {string} [props.totalValue] - Formatted total repayment over the term.
  * @returns {JSX.Element}
  */
+import illustrationEmpty from "@/assets/images/illustration-empty.svg?url"
 export default function MortgageCalculatorDisplay({ monthlyValue, totalValue }) {
   const isEmpty = !monthlyValue || !totalValue 
 
   if (isEmpty) {
     return (
       <div className="flex flex-col md:w-[50%] place-items-center md:justify-center bg-(--background-dark) md:rounded-(--border-radius-lg) md:rounded-tl-none md:rounded-bl-(--border-radius-2xl) p-(--padding-2xl) md:shadow-(--shadow-lg) text-center">
-        <img src="/src/assets/images/illustration-empty.svg" className="w-40" alt="Empty state"/>
+        <img src={illustrationEmpty} className="w-40" alt="Empty state"/>
         <h2 className="mt-(--padding-md) text-(--text-neutral) font-(family-name:--font-jakarta) text-lg font-(--font-weight-bold)">Results shown here</h2>
         <p className="mt-(--padding-xs) text-(--text-neutral) font-(family-name:--font-jakarta)">Complete the form and click "calculate repayments" to see what your monthly repayments would be.</p>
       </div>

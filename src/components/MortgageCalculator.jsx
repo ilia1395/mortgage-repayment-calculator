@@ -6,6 +6,8 @@ import RadioButton from './RadioButton'
 import SubmitButton from './SubmitButton'
 import MortgageCalculatorDisplay from './MortgageCalculatorDisplay'
 
+import calculatorIcon from "@/assets/images/icon-calculator.svg?url"
+
 import { calculateMortgage } from '../utils/calculateMortgage'
 import { formatFinancial } from '../utils/formatting'
 import { sanitizeDecimal, sanitizeInteger } from '../utils/sanitizing'
@@ -211,7 +213,7 @@ export default function MortgageCalculator() {
         {/* Submit, Calculate */}
         <div>
           <SubmitButton onClick={handleCalculate}>
-            <img src="/src/assets/images/icon-calculator.svg" alt="calculator-icon" />
+            <img src={calculatorIcon} alt="calculator-icon" />
             Calculate Repayments
           </SubmitButton>
         </div>
